@@ -65,9 +65,13 @@ filesure-company-story/
         run-tests.js        core logic tests (Node built-ins only)
         browser-check.js    real Chrome/Edge check with the DevTools protocol (no npm packages)
         fixtures/           small files for error-state checks
+    
     ai-chats/
-        README.md           how to preserve the unedited conversation history
-        001-user-brief.md   the original brief, copied verbatim
+    	README.md
+    	001-user-brief.md
+    	002-freebuff-build-conversation.md
+    	002-freebuff-complete-conversation.md
+
     README.md
     .gitignore
 ```
@@ -105,27 +109,23 @@ node tests/browser-check.js    # real headless Chrome/Edge: rendered page, toolt
   uncaught JavaScript error, console error or failed resource.
   It saves full-page screenshots in the system temp folder (`filesure-shots`).
 
+
 ## GitHub Pages
 
-The site is ready for free GitHub Pages hosting. It uses only relative paths, so it works from a repository root or
-a project sub-path such as `https://<user>.github.io/<repo>/`.
+The project source is published in the public GitHub repository.
 
-1. Create an empty repository on GitHub.
-2. In the `filesure-company-story` folder, initialise Git and push the files (commands below are for you to run when
-   you are ready — this project was not pushed or deployed):
-   ```bash
-   git init
-   git add .
-   git commit -m "Build FileSure Company Story"
-   git branch -M main
-   git remote add origin https://github.com/<user>/<repo>.git
-   git push -u origin main
-   ```
-3. On GitHub, open the repository → **Settings** → **Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
-5. Wait for the workflow to finish. The site is at `https://<user>.github.io/<repo>/`.
+To deploy the website:
 
-No build step and no `.nojekyll` file are needed (there are no folders that start with an underscore).
+1. Open the repository on GitHub.
+2. Go to Settings → Pages.
+3. Under Build and deployment, select Deploy from a branch.
+4. Select branch `main` and folder `/ (root)`.
+5. Click Save and wait for deployment to finish.
+
+The expected website URL is:
+https://JEFRINsergeo.github.io/filesure-company-story/
+
+No build step is required.
 
 ## Adding or changing data
 
@@ -154,8 +154,13 @@ fit its neighbours, mixed units).
 - The timeline holds gap markers dated at the financial year end (31 March). These are markers, not filings.
 - `tests/browser-check.js` needs Chrome or Edge; it is not part of the website.
 
+
 ## AI chat history
 
-`ai-chats/001-user-brief.md` is the original brief, copied verbatim. The assistant conversation was not reconstructed
-or edited for this folder. To keep the full history, export the chat from the app and add the unedited export to
-`ai-chats/` as described in `ai-chats/README.md`.
+The `ai-chats/` folder contains the original user brief and the available assistant conversation records.
+
+- `001-user-brief.md`: original assignment brief.
+- `002-freebuff-build-conversation.md`: earlier formatted copy of the first build conversation.
+- `002-freebuff-complete-conversation.md`: exported user and assistant message text from the available build conversation history.
+
+The complete conversation file preserves the message wording, with added headings and formatting. It does not contain tool calls, tool outputs, or hidden reasoning. It is not a raw technical activity log.
