@@ -1,0 +1,33 @@
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Dependencies and environment
+node_modules/
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+
+# Secrets and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Logs and temporary files
+npm-debug.log*
+*.log
+*.tmp
+
+# Test artifacts and screenshots
+tests/artifacts/
+screenshots/

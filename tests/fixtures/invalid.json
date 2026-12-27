@@ -1,0 +1,6 @@
+{
+  "company": "Broken JSON Example",
+  "filings": [
+    { "id": "B1", "form": "Incorporation", "filed": "2020-01-01" },
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "company": "Messy Data Example",
+  "filings": [
+    { "id": "T1", "form": "Incorporation", "filed": "2020-04-01", "directors": ["Asha Rao"] },
+    { "id": "T2", "form": "Accounts", "filed": "2021-10-01", "financial_year": "2020-21", "unit": "lakhs", "revenue": 50 },
+    { "id": "T3", "form": "Accounts", "filed": "2022-10-01", "financial_year": "2021-22", "unit": "dollars", "revenue": 75, "profit": 5 },
+    { "id": "T4", "form": "Accounts", "filed": "2023-02-30", "financial_year": "2022-23", "unit": "lakhs", "revenue": null, "profit": 3 },
+    { "id": "T5", "form": "Loan registered", "filed": "2022-01-01", "lender": "First Bank", "amount_inr": 500000 },
+    { "id": "T5", "form": "Loan registered", "filed": "2022-01-01", "lender": "Other Bank", "amount_inr": 900000 },
+    { "form": "Annual return", "filed": "2023-11-30", "financial_year": "2022-23", "shareholders": 3 }
+  ]
+}

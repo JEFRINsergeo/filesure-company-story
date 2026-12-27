@@ -1,0 +1,5 @@
+{
+  "company": "Empty List Example Private Limited",
+  "note": "Test fixture: valid JSON with an empty filings list.",
+  "filings": []
+}

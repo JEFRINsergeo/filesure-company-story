@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FileSure — Company Story</title>
+  <meta name="description" content="FileSure Company Story: a clear financial story, charts and filing timeline built from company filings data. Runs fully in the browser.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2313223f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='17' font-weight='700' fill='%23ffffff'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="FileSure Company Story, back to top">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">FileSure</span>
+        <span class="brand-sub">Company Story</span>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#financials">Dashboard</a>
+        <a href="#charts">Charts</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#story">Story</a>
+        <a href="#anomalies">Data anomalies</a>
+        <a href="#methodology">Methodology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <p id="loading" class="loading" role="status">Loading filing records…</p>
+
+    <section id="fatal" class="state-panel state-panel--error" role="alert" hidden aria-labelledby="fatal-title">
+      <p class="eyebrow">Data problem</p>
+      <h1 id="fatal-title">The filing data could not be loaded</h1>
+      <p id="fatal-message" class="state-message"></p>
+      <ul id="fatal-hints" class="state-hints"></ul>
+      <div class="state-actions">
+        <button id="retry-btn" type="button" class="btn">Try again</button>
+        <a class="btn btn--ghost" href="data/filings.json" target="_blank" rel="noopener">Open the data file</a>
+      </div>
+    </section>
+
+    <section id="empty" class="state-panel" role="status" hidden aria-labelledby="empty-title">
+      <p class="eyebrow">No records</p>
+      <h1 id="empty-title">No filing records found</h1>
+      <p id="empty-company" class="state-company"></p>
+      <p id="empty-message" class="state-message"></p>
+      <p class="state-note">Add filing records to <code>data/filings.json</code> and reload this page.</p>
+    </section>
+
+    <div id="content" hidden>
+      <!-- A. Company overview -->
+      <section id="overview" class="section hero-card" aria-labelledby="company-name">
+        <p class="eyebrow">Company overview</p>
+        <h1 id="company-name">Company overview</h1>
+        <p id="company-note" class="data-note" hidden></p>
+        <dl class="fact-grid" id="overview-facts"></dl>
+      </section>
+
+      <!-- B. Financial dashboard -->
+      <section id="financials" class="section" aria-labelledby="financials-title">
+        <div class="section-head">
+          <h2 id="financials-title">Financial dashboard</h2>
+          <p class="section-sub">Latest reported year, with growth against the previous financial year. All values are in ₹ lakh.</p>
+        </div>
+        <div class="metric-grid" id="metric-grid"></div>
+      </section>
+
+      <!-- C. Financial charts -->
+      <section id="charts" class="section" aria-labelledby="charts-title">
+        <div class="section-head">
+          <h2 id="charts-title">Financial charts</h2>
+          <p class="section-sub">Revenue and profit by financial year, from the primary accounts filing for each year. Missing years are shown as gaps, not as zero.</p>
+        </div>
+        <div class="chart-grid">
+          <article class="card chart-card">
+            <header>
+              <h3>Revenue by financial year</h3>
+              <p>₹ lakh · bars show reported revenue</p>
+            </header>
+            <div class="chart-wrap" id="revenue-chart"></div>
+          </article>
+          <article class="card chart-card">
+            <header>
+              <h3>Profit by financial year</h3>
+              <p>₹ lakh · green bars are profit, red bars are loss</p>
+            </header>
+            <div class="chart-wrap" id="profit-chart"></div>
+          </article>
+        </div>
+        <p class="chart-legend" aria-hidden="true">
+          <span class="legend-item"><span class="legend-swatch legend-swatch--positive"></span>Positive</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--negative"></span>Negative</span>
+          <span class="legend-item"><span class="legend-swatch legend-swatch--gap"></span>No data (gap)</span>
+          <span class="legend-item"><span class="legend-dot"></span>Flagged data</span>
+        </p>
+        <p class="chart-footnote" id="chart-footnote"></p>
+      </section>
+
+      <!-- D. Company timeline -->
+      <section id="timeline" class="section" aria-labelledby="timeline-title">
+        <div class="section-head">
+          <h2 id="timeline-title">Company timeline</h2>
+          <p class="section-sub">Every filing record in date order, including director changes, loan records, revised accounts and gaps.</p>
+        </div>
+        <div class="card timeline-card">
+          <ol class="timeline" id="timeline-list"></ol>
+        </div>
+      </section>
+
+      <!-- E. Company story -->
+      <section id="story" class="section" aria-labelledby="story-title">
+        <div class="section-head">
+          <h2 id="story-title">Company story</h2>
+          <p class="section-sub">The filing records told as a plain year-by-year story for a business owner.</p>
+        </div>
+        <div class="card story-card" id="story-content"></div>
+      </section>
+
+      <!-- F. Data anomalies -->
+      <section id="anomalies" class="section" aria-labelledby="anomalies-title">
+        <div class="section-head">
+          <h2 id="anomalies-title">Data anomalies</h2>
+          <p class="section-sub">Problems found in the filing records. Nothing here is corrected or hidden. Each item explains what was found and how the app handles it.</p>
+        </div>
+        <div class="anomaly-list" id="anomaly-list"></div>
+        <div class="card table-card" id="movement-card">
+          <header class="table-card-head">
+            <h3>Revenue movement check</h3>
+            <p>Year-on-year revenue change in ₹ lakh using reported values. Changes of 50% or more after the first three reported years are flagged. A missing year breaks the comparison.</p>
+          </header>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Financial year</th>
+                  <th scope="col" class="num">Revenue (₹ L)</th>
+                  <th scope="col" class="num">Change vs prior year</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody id="movement-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- G. Data quality and methodology -->
+      <section id="methodology" class="section" aria-labelledby="methodology-title">
+        <div class="section-head">
+          <h2 id="methodology-title">Data quality and methodology</h2>
+          <p class="section-sub">How the app reads the file, converts values, and treats duplicates, revisions, gaps and suspicious records.</p>
+        </div>
+        <div class="card methodology-card">
+          <p id="methodology-source" class="method-source"></p>
+          <div class="method-grid">
+            <div class="method-block">
+              <h3>Unit conversion to ₹ lakh</h3>
+              <table class="data-table data-table--compact">
+                <thead>
+                  <tr><th scope="col">Unit in filing</th><th scope="col">Conversion</th><th scope="col">Example</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>rupees / INR</td><td>÷ 100,000</td><td>1,840,000 → ₹18.4 L</td></tr>
+                  <tr><td>lakhs</td><td>× 1 (unchanged)</td><td>96.4 → ₹96.4 L</td></tr>
+                  <tr><td>crores</td><td>× 100</td><td>6.38 → ₹638.0 L</td></tr>
+                </tbody>
+              </table>
+              <p class="method-note">Amounts in fields named <code>*_inr</code> (capital, share allotment, loan) are always treated as rupees.</p>
+              <div id="methodology-examples" class="method-examples"></div>
+            </div>
+            <div class="method-block">
+              <h3>Handling rules</h3>
+              <ul class="rule-list">
+                <li><strong>Duplicates.</strong> Records are grouped by filing ID. If every field matches after dates are normalized, the duplicate is dropped and counted once. If the content differs, the first record is kept and the conflict is flagged.</li>
+                <li><strong>Revised filings.</strong> Accounts filings are grouped by financial year. A record marked “Revised” replaces earlier ones for that year. If several revised records exist, the latest filed one is primary. Earlier records stay in the timeline as superseded.</li>
+                <li><strong>Missing years.</strong> The expected range runs from the first to the last financial year in the file. A year without accounts is shown as a gap, never as zero. Growth across a gap is not calculated.</li>
+                <li><strong>Mixed units.</strong> Each filing is converted with its own unit. A missing or unsupported unit stops conversion for that filing and is flagged. Units are never guessed.</li>
+                <li><strong>Suspicious records.</strong> Records are never edited. A value that does not fit its unit label or neighbours is kept as reported and flagged. Any alternative reading appears only in the explanation and is labelled hypothetical.</li>
+                <li><strong>Dates.</strong> ISO dates (YYYY-MM-DD) and day-first dates (DD/MM/YYYY) are accepted. Invalid or missing dates are flagged and the record is placed at the end of the timeline.</li>
+                <li><strong>Display.</strong> Figures are rounded to at most two decimal places for display and to one decimal place for percentages. Calculations use unrounded values.</li>
+                <li><strong>Source of truth.</strong> Only the supplied JSON is used. No figure is estimated, completed or invented.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>FileSure · Company Story</strong> — static site, no backend, no external requests.</p>
+      <p>All figures come from <code>data/filings.json</code> and are normalized to ₹ lakh. <a href="#top">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
