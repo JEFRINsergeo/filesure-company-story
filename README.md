@@ -56,22 +56,20 @@ Key results on the supplied file:
 
 ```
 filesure-company-story/
-    index.html              page shell and static section frames
-    styles.css              minimal financial dashboard styling, responsive rules
-    app.js                  data logic, story builder, chart geometry, rendering (pure functions exported for tests)
+    index.html
+    styles.css
+    app.js
     data/
-        filings.json        source of truth (copy of the supplied file, unedited)
+        filings.json
     tests/
-        run-tests.js        core logic tests (Node built-ins only)
-        browser-check.js    real Chrome/Edge check with the DevTools protocol (no npm packages)
-        fixtures/           small files for error-state checks
-    
+        run-tests.js
+        browser-check.js
+        fixtures/
     ai-chats/
-    	README.md
-    	001-user-brief.md
-    	002-freebuff-build-conversation.md
-    	002-freebuff-complete-conversation.md
-
+        README.md
+        001-user-brief.md
+        002-freebuff-build-conversation.md
+        002-freebuff-complete-conversation.md
     README.md
     .gitignore
 ```
